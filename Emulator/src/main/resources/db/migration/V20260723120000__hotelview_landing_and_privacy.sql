@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS `hotelview_landing_votes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO `hotelview_landing_slots` (`id`, `enabled`, `type`, `title`, `body`, `image_url`, `button_text`, `link`, `progress`, `progress_label`, `config_json`) VALUES
-(1, 1, 'bonus', 'Bonus Bag II every 120 credits!', '', '', 'Get Credits', 'catalog/open/credits', 100, 'Only 120/120 credits to go!', '{}'),
+(1, 1, 'bonus', 'Bonus Bag II every 100 credits!', '', '', 'Get Credits', 'catalog/open/credits', 100, 'Only 100/100 credits to go!', '{}'),
 (2, 1, 'promotion', 'Welcome to the Hotel', 'Discover rooms, events and the latest additions to the catalogue.', '', 'Open Navigator', 'navigator/show', 0, '', '{}'),
 (3, 1, 'promotion', 'What''s new?', 'Check out the latest furni, offers and activities.', '', 'Open Catalogue', 'catalog/open', 0, '', '{}'),
 (4, 1, 'promotion', 'Meet new friends', 'Visit public rooms and discover the Habbo community.', '', 'Find rooms', 'navigator/show', 0, '', '{}'),
