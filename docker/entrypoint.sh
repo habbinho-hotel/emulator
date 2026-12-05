@@ -11,7 +11,7 @@ APP_DIR="${APP_DIR:-/app}"
 DATA_DIR="${DATA_DIR:-/data}"
 CFG="$APP_DIR/config.ini"
 cp "$APP_DIR/config.ini.example" "$CFG"
-mkdir -p "$DATA_DIR/generated/badgeparts"
+mkdir -p "$DATA_DIR/generated/badgeparts" "$DATA_DIR/profile-images"
 
 set_kv() {
     K="$1" V="$2" awk '
@@ -46,6 +46,7 @@ set_kv db.params "?characterEncoding=utf8&useSSL=false&serverTimezone=${TZ:-UTC}
 
 # Take the pre-migration backup in the DB container, which provides mariadb-dump.
 set_kv db.migrations.backup.enabled false
+set_kv profile.images.location "$DATA_DIR/profile-images"
 set_kv game.host 0.0.0.0
 set_kv nitro.secure.master_key "$MASTER_KEY"
 set_kv login.remember.jwt.secret "$JWT_SECRET"

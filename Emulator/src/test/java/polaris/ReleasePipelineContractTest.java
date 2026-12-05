@@ -12,33 +12,23 @@ class ReleasePipelineContractTest {
     private static final Path RELEASE_WORKFLOW = Path.of("../.github/workflows/build-release.yml");
 
     @Test
-    void automaticReleaseRequiresSuccessfulMainBranchCi() throws Exception {
+    void releaseRequiresAnExplicitVersionTag() throws Exception {
         String workflow = Files.readString(RELEASE_WORKFLOW);
-        String triggers = workflow.substring(workflow.indexOf("on:"), workflow.indexOf("concurrency:"));
+        String triggers = workflow.substring(workflow.indexOf("on:"), workflow.indexOf("permissions:"));
 
-        assertTrue(triggers.contains("workflow_run:"));
-        assertTrue(triggers.contains("workflows: [CI]"));
-        assertTrue(triggers.contains("types: [completed]"));
-        assertTrue(triggers.contains("branches: [main]"));
-        assertFalse(triggers.contains("push:"));
-        assertTrue(workflow.contains("github.event.workflow_run.conclusion == 'success'"));
-        assertTrue(workflow.contains("github.event.workflow_run.head_branch == 'main'"));
-        // A fork can open a pull request from a branch it named "main"; its CI runs
-        // as a pull_request event from another repository. Releasing must be gated on
-        // the run being a push from this repository, or that fork's commit could be
-        // pushed to main and published as a signed release.
-        assertTrue(workflow.contains("github.event.workflow_run.event == 'push'"));
-        assertTrue(workflow.contains("github.event.workflow_run.head_repository.full_name == github.repository"));
+        assertTrue(triggers.contains("tags: ['v*']"));
+        assertFalse(triggers.contains("branches:"));
+        assertFalse(triggers.contains("workflow_run:"));
+        assertTrue(workflow.contains("GITHUB_REF_NAME"));
+        assertTrue(workflow.contains("Expected tag v%s, got %s"));
     }
 
     @Test
     void releaseBuildRunsTheCompleteVerificationLifecycle() throws Exception {
         String workflow = Files.readString(RELEASE_WORKFLOW);
 
-        assertTrue(workflow.matches("(?s).*run: (?:mvn|\\./mvnw) -B clean verify.*"));
+        assertTrue(workflow.matches("(?s).*run: (?:mvn|\\./mvnw) -B (?:-ntp )?clean verify.*"));
         assertFalse(workflow.contains("-DskipTests"));
-        assertTrue(workflow.contains("github.event.workflow_run.head_sha"));
-        assertTrue(workflow.contains("ref: ${{ env.SOURCE_SHA }}"));
     }
 
     @Test
@@ -66,20 +56,5 @@ class ReleasePipelineContractTest {
         assertTrue(workflow.contains("id-token: write"));
         assertTrue(workflow.contains("-sbom.json"));
         assertTrue(workflow.contains("-jar-with-dependencies.jar.sha256"));
-    }
-
-    @Test
-    void releaseTagTargetsTheVerifiedVersionCommit() throws Exception {
-        String workflow = Files.readString(RELEASE_WORKFLOW);
-
-        assertTrue(workflow.contains("release_sha=$(git rev-parse HEAD)"));
-        assertTrue(workflow.contains("target_commitish: ${{ steps.commit.outputs.release_sha }}"));
-    }
-
-    @Test
-    void releaseVersionCommitUsesConventionalCommitFormat() throws Exception {
-        String workflow = Files.readString(RELEASE_WORKFLOW);
-
-        assertTrue(workflow.contains("git commit -m \"chore(release): bump version to "));
     }
 }

@@ -40,6 +40,11 @@ if [ $done_only = 1 ]; then
     echo "BASE is now $(cat "$here/BASE"). Commit scripts/upstream-sync/BASE with the sync."
     exit 0
 fi
+if git -C "$repo" cat-file -e "$up:Emulator/src/main/java/polaris" 2>/dev/null; then
+    echo "$remote/$branch already uses the polaris namespace. Merge its history directly; see $here/README.md." >&2
+    exit 2
+fi
+
 if [ "$base" = "$up" ]; then
     echo "Up to date with $remote/$branch ($up)."
     exit 0

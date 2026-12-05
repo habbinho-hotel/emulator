@@ -1,13 +1,21 @@
 # Syncing with duckietm/Polaris-Emulator
 
-This tree renamed the emulator (`com.eu.habbo` -> `polaris`, `habbohotel` -> `hotel`,
-`Habbo` -> `User`, …). Upstream keeps the old names, so its commits cannot be merged as they
-are. `sync.sh` ports them instead: every file upstream changed since `BASE` is exported as it
-was and as it is now, both copies go through the same rename chain this tree went through,
-and the result is merged three-way into the current file.
+Upstream `main` uses the `polaris` namespace. Fetch that branch into a named
+remote-tracking ref, check the merge base and fork-only changes, and merge the
+upstream history into a branch based on Habbinho `main`. Keep Habbinho's published
+migration files intact and run the migration, packet, and plugin ABI checks before
+review. Use the client repository's subtree workflow for the Renderer.
+
+## Historical namespace translation
+
+`sync.sh` ports history from the old `com.eu.habbo` namespace. Its `BASE` records
+a pre-rename revision and its defaults refer to the historical upstream checkout.
+Use an explicit remote and branch for a revision that still uses the old namespace.
+The script translates the upstream changes since `BASE` before performing a file-level
+three-way merge.
 
 ```
-scripts/upstream-sync/sync.sh            # port, format, compile, run the gates
+scripts/upstream-sync/sync.sh --remote upstream-legacy --branch dev
 ./Emulator/mvnw -f Emulator/pom.xml -B test   # the full suite
 git add -A && git commit                 # review first
 scripts/upstream-sync/sync.sh --done     # BASE becomes the commit just ported; commit it
