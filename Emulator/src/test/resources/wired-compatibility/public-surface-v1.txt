@@ -536,17 +536,29 @@ TYPE public final polaris.hotel.items.interactions.wired.chest.ChestTransactionL
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#FILTER_ALL:int
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#FILTER_CURRENCY:int
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#FILTER_FURNI:int
+FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#LIST_CHEST:int
+FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#LIST_ROOM:int
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#MAX_PAGE_SIZE:int
+FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#METHOD_CONTRACT_PAYMENT:int
+FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#METHOD_CONTRACT_REWARD:int
+FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#METHOD_CONTRACT_TRADE:int
+FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#METHOD_MANUAL:int
+FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#METHOD_WIRED:int
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#SOURCE_USER:int
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#SOURCE_WIRED:int
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#TYPE_DEPOSIT:int
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#TYPE_WITHDRAW:int
+METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#begin(int,java.lang.String):polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Scope throws -
+METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#contractInfo(int,int):java.lang.String throws -
 METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#details(int,int):polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Details throws -
 METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#normalizeFilter(int):int throws -
 METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#page(int,int,int,int):polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Page throws -
 METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#page(int,int,int,int,int):polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Page throws -
 METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#prune(int):void throws -
 METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#record(int,int,int,int,int,polaris.hotel.users.User,int,int,int,java.util.List<polaris.hotel.items.interactions.wired.chest.ChestFurniStoredItem>):void throws -
+METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#transactionDetails(int,int):polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails throws -
+METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#transactions(int,int,int,int,int):polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage throws -
+METHOD public static polaris.hotel.items.interactions.wired.chest.ChestTransactionLog#wiredInfo(int,int,boolean):java.lang.String throws -
 
 TYPE public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$DetailItem extends java.lang.Record
 RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$DetailItem spriteId:int
@@ -613,6 +625,73 @@ METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$R
 METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Row#userId(-):int throws -
 METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Row#userName(-):java.lang.String throws -
 METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Row#withdrawn(-):int throws -
+
+TYPE public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Scope extends java.lang.Object implements java.lang.AutoCloseable
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Scope#close(-):void throws -
+
+TYPE public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction extends java.lang.Record
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction id:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction roomId:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction method:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction definitionInfo:java.lang.String
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction userId:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction userName:java.lang.String
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction timestamp:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction chestCount:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction withdrawnFurni:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction depositedFurni:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction withdrawnCoins:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction depositedCoins:int
+CONSTRUCTOR public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction(int,int,int,java.lang.String,int,java.lang.String,int,int,int,int,int,int) throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#chestCount(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#definitionInfo(-):java.lang.String throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#depositedCoins(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#depositedFurni(-):int throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#equals(java.lang.Object):boolean throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#hashCode(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#id(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#method(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#roomId(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#timestamp(-):int throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#toString(-):java.lang.String throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#userId(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#userName(-):java.lang.String throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#withdrawnCoins(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction#withdrawnFurni(-):int throws -
+
+TYPE public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails extends java.lang.Record
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails transaction:polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails chestIds:java.util.List<java.lang.Integer>
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails withdrawn:java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$DetailItem>
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails deposited:java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$DetailItem>
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails incomplete:boolean
+CONSTRUCTOR public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails(polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction,java.util.List<java.lang.Integer>,java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$DetailItem>,java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$DetailItem>,boolean) throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails#chestIds(-):java.util.List<java.lang.Integer> throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails#deposited(-):java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$DetailItem> throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails#equals(java.lang.Object):boolean throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails#hashCode(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails#incomplete(-):boolean throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails#toString(-):java.lang.String throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails#transaction(-):polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionDetails#withdrawn(-):java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$DetailItem> throws -
+
+TYPE public static final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage extends java.lang.Record
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage listType:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage listId:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage total:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage page:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage amount:int
+RECORD polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage rows:java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction>
+CONSTRUCTOR public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage(int,int,int,int,int,java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction>) throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#amount(-):int throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#equals(java.lang.Object):boolean throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#hashCode(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#listId(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#listType(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#page(-):int throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#rows(-):java.util.List<polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$Transaction> throws -
+METHOD public final polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#toString(-):java.lang.String throws -
+METHOD public polaris.hotel.items.interactions.wired.chest.ChestTransactionLog$TransactionPage#total(-):int throws -
 
 TYPE public final polaris.hotel.items.interactions.wired.chest.ChestWiredCompare extends java.lang.Object
 FIELD public static final polaris.hotel.items.interactions.wired.chest.ChestWiredCompare#EQUAL:int
@@ -8638,6 +8717,7 @@ METHOD public static polaris.hotel.wired.core.WiredMoveCarryHelper#cleanupRoomUn
 METHOD public static polaris.hotel.wired.core.WiredMoveCarryHelper#clearStatusComposerSuppression(polaris.hotel.rooms.RoomUnit):void throws -
 METHOD public static polaris.hotel.wired.core.WiredMoveCarryHelper#collectIfOpen(java.util.List<polaris.messages.outgoing.rooms.WiredMovementsComposer$MovementData>):boolean throws -
 METHOD public static polaris.hotel.wired.core.WiredMoveCarryHelper#collectedMovementCount(-):int throws -
+METHOD public static polaris.hotel.wired.core.WiredMoveCarryHelper#deferObjectUpdate(polaris.hotel.rooms.Room,polaris.hotel.users.UserItem):boolean throws -
 METHOD public static polaris.hotel.wired.core.WiredMoveCarryHelper#finishMovementCollection(-):polaris.messages.ServerMessage throws -
 METHOD public static polaris.hotel.wired.core.WiredMoveCarryHelper#getAnimationDuration(polaris.hotel.rooms.Room,polaris.hotel.users.UserItem,int):int throws -
 METHOD public static polaris.hotel.wired.core.WiredMoveCarryHelper#getMovementError(polaris.hotel.rooms.Room,polaris.hotel.users.UserItem,polaris.hotel.users.UserItem,polaris.hotel.rooms.RoomTile,int,polaris.hotel.wired.core.WiredContext):polaris.hotel.rooms.FurnitureMovementError throws -
@@ -8748,6 +8828,12 @@ TYPE public final polaris.hotel.wired.core.WiredQuantifier extends java.lang.Obj
 METHOD public static polaris.hotel.wired.core.WiredQuantifier#fold(java.lang.Iterable<java.lang.Boolean>,boolean):boolean throws -
 METHOD public static polaris.hotel.wired.core.WiredQuantifier#overEmpty(boolean):boolean throws -
 METHOD public static polaris.hotel.wired.core.WiredQuantifier#overEmptyNegated(boolean):boolean throws -
+
+TYPE public final polaris.hotel.wired.core.WiredReferencePairing extends java.lang.Object
+CONSTRUCTOR public polaris.hotel.wired.core.WiredReferencePairing(java.util.Collection<java.lang.Long>) throws -
+CONSTRUCTOR public polaris.hotel.wired.core.WiredReferencePairing(java.util.Collection<java.lang.Long>,java.util.Random) throws -
+METHOD public polaris.hotel.wired.core.WiredReferencePairing#isEmpty(-):boolean throws -
+METHOD public polaris.hotel.wired.core.WiredReferencePairing#next(-):java.lang.Long throws -
 
 TYPE public final polaris.hotel.wired.core.WiredRoomDiagnostics extends java.lang.Object
 CONSTRUCTOR public polaris.hotel.wired.core.WiredRoomDiagnostics(int,int,int,int,int,int,int) throws -
@@ -10321,6 +10407,16 @@ CONSTRUCTOR public polaris.messages.incoming.wired.WiredOpenEvent(-) throws -
 METHOD public polaris.messages.incoming.wired.WiredOpenEvent#getRatelimit(-):int throws -
 METHOD public polaris.messages.incoming.wired.WiredOpenEvent#handle(-):void throws java.lang.Exception
 
+TYPE public polaris.messages.incoming.wired.WiredPermanentVariableSetEvent extends polaris.messages.incoming.MessageHandler
+CONSTRUCTOR public polaris.messages.incoming.wired.WiredPermanentVariableSetEvent(-) throws -
+METHOD public polaris.messages.incoming.wired.WiredPermanentVariableSetEvent#getRatelimit(-):int throws -
+METHOD public polaris.messages.incoming.wired.WiredPermanentVariableSetEvent#handle(-):void throws java.lang.Exception
+
+TYPE public polaris.messages.incoming.wired.WiredPermanentVariablesRequestEvent extends polaris.messages.incoming.MessageHandler
+CONSTRUCTOR public polaris.messages.incoming.wired.WiredPermanentVariablesRequestEvent(-) throws -
+METHOD public polaris.messages.incoming.wired.WiredPermanentVariablesRequestEvent#getRatelimit(-):int throws -
+METHOD public polaris.messages.incoming.wired.WiredPermanentVariablesRequestEvent#handle(-):void throws java.lang.Exception
+
 TYPE public polaris.messages.incoming.wired.WiredRoomLogsPageEvent extends polaris.messages.incoming.MessageHandler
 FIELD public static final polaris.messages.incoming.wired.WiredRoomLogsPageEvent#LOG_SOURCE_SYSTEM:int
 FIELD public static final polaris.messages.incoming.wired.WiredRoomLogsPageEvent#LOG_SOURCE_WIRED:int
@@ -10404,6 +10500,11 @@ TYPE public polaris.messages.incoming.wired.WiredUserVariablesRequestEvent exten
 CONSTRUCTOR public polaris.messages.incoming.wired.WiredUserVariablesRequestEvent(-) throws -
 METHOD public polaris.messages.incoming.wired.WiredUserVariablesRequestEvent#getRatelimit(-):int throws -
 METHOD public polaris.messages.incoming.wired.WiredUserVariablesRequestEvent#handle(-):void throws java.lang.Exception
+
+TYPE public polaris.messages.incoming.wired.WiredVariableDeleteAllHoldersEvent extends polaris.messages.incoming.MessageHandler
+CONSTRUCTOR public polaris.messages.incoming.wired.WiredVariableDeleteAllHoldersEvent(-) throws -
+METHOD public polaris.messages.incoming.wired.WiredVariableDeleteAllHoldersEvent#getRatelimit(-):int throws -
+METHOD public polaris.messages.incoming.wired.WiredVariableDeleteAllHoldersEvent#handle(-):void throws java.lang.Exception
 
 TYPE public polaris.messages.incoming.wired.WiredVariableHashesEvent extends polaris.messages.incoming.MessageHandler
 CONSTRUCTOR public polaris.messages.incoming.wired.WiredVariableHashesEvent(-) throws -
@@ -10574,6 +10675,11 @@ CONSTRUCTOR public polaris.messages.outgoing.wired.WiredOpenComposer(polaris.hot
 METHOD protected polaris.messages.outgoing.wired.WiredOpenComposer#composeInternal(-):polaris.messages.ServerMessage throws -
 METHOD public polaris.messages.outgoing.wired.WiredOpenComposer#getItem(-):polaris.hotel.users.UserItem throws -
 
+TYPE public polaris.messages.outgoing.wired.WiredPermanentVariableResultComposer extends polaris.messages.outgoing.MessageComposer
+CONSTRUCTOR public polaris.messages.outgoing.wired.WiredPermanentVariableResultComposer(boolean) throws -
+METHOD protected polaris.messages.outgoing.wired.WiredPermanentVariableResultComposer#composeInternal(-):polaris.messages.ServerMessage throws -
+METHOD public polaris.messages.outgoing.wired.WiredPermanentVariableResultComposer#isSuccess(-):boolean throws -
+
 TYPE public polaris.messages.outgoing.wired.WiredRewardAlertComposer extends polaris.messages.outgoing.MessageComposer
 FIELD public static final polaris.messages.outgoing.wired.WiredRewardAlertComposer#LIMITED_NO_MORE_AVAILABLE:int
 FIELD public static final polaris.messages.outgoing.wired.WiredRewardAlertComposer#REWARD_ALL_COLLECTED:int
@@ -10625,6 +10731,12 @@ CONSTRUCTOR public polaris.messages.outgoing.wired.WiredTriggerDataComposer(pola
 METHOD protected polaris.messages.outgoing.wired.WiredTriggerDataComposer#composeInternal(-):polaris.messages.ServerMessage throws -
 METHOD public polaris.messages.outgoing.wired.WiredTriggerDataComposer#getRoom(-):polaris.hotel.rooms.Room throws -
 METHOD public polaris.messages.outgoing.wired.WiredTriggerDataComposer#getTrigger(-):polaris.hotel.items.interactions.InteractionWiredTrigger throws -
+
+TYPE public polaris.messages.outgoing.wired.WiredUserPermanentVariablesListComposer extends polaris.messages.outgoing.MessageComposer
+FIELD public static final polaris.messages.outgoing.wired.WiredUserPermanentVariablesListComposer#ENTITY_HABBO:int
+CONSTRUCTOR public polaris.messages.outgoing.wired.WiredUserPermanentVariablesListComposer(polaris.hotel.rooms.variables.PermanentUserVariables$Listing) throws -
+METHOD protected polaris.messages.outgoing.wired.WiredUserPermanentVariablesListComposer#composeInternal(-):polaris.messages.ServerMessage throws -
+METHOD public polaris.messages.outgoing.wired.WiredUserPermanentVariablesListComposer#getListing(-):polaris.hotel.rooms.variables.PermanentUserVariables$Listing throws -
 
 TYPE public polaris.messages.outgoing.wired.WiredUserVariablesDataComposer extends polaris.messages.outgoing.MessageComposer
 FIELD public static final polaris.messages.outgoing.wired.WiredUserVariablesDataComposer#METADATA_TYPE_CONTEXT:int
