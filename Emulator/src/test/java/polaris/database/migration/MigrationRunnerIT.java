@@ -19,8 +19,9 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import polaris.core.ConfigurationManager;
 import polaris.database.TestDatabase;
 import polaris.database.compat.LegacyBridgeDataSource;
@@ -41,6 +42,41 @@ class MigrationRunnerIT {
                 throw new AssertionError("Docker/Testcontainers is required in CI", t);
             }
             assumeTrue(false, "Docker/Testcontainers not available — skipping DB integration test: " + t.getMessage());
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void bothIssuedHotelViewChecksumsUpgradeWithoutHistoryRepair(boolean forkCopy) throws Exception {
+        requireDocker();
+        String variant = forkCopy ? "habbinho-bdb10e932" : "original";
+        try (HikariDataSource ds = TestDatabase.freshDatabase("mig_bonus_" + forkCopy)) {
+            MigrationRunner.configureFlyway(ds, MigrationRunner.BASELINE_VERSION)
+                    .locations(MigrationRunner.MIGRATION_LOCATION, "classpath:db/hotelview-migration/" + variant)
+                    .target("20260723120000")
+                    .load()
+                    .migrate();
+
+            String checksumQuery = """
+                    SELECT checksum FROM flyway_schema_history WHERE version = '20260723120000'
+                    """;
+            int originalChecksum = intValue(ds, checksumQuery);
+            if (forkCopy) {
+                try (Connection connection = ds.getConnection();
+                        Statement statement = connection.createStatement()) {
+                    statement.execute("UPDATE hotelview_landing_slots SET title = 'Custom bonus copy' WHERE id = 1");
+                }
+            }
+
+            MigrationRunner.migrate(ds);
+            assertEquals(originalChecksum, intValue(ds, checksumQuery));
+            assertEquals(
+                    forkCopy ? "Custom bonus copy" : "Bonus Bag II every 100 credits!",
+                    stringValue(ds, "SELECT title FROM hotelview_landing_slots WHERE id = 1"));
+            assertEquals(
+                    "Only 100/100 credits to go!",
+                    stringValue(ds, "SELECT progress_label FROM hotelview_landing_slots WHERE id = 1"));
+            assertEquals(0, MigrationRunner.migrate(ds).migrationsExecuted);
         }
     }
 
@@ -367,11 +403,8 @@ class MigrationRunnerIT {
     void customDevMigrationHistoryIsAdoptedWithoutOverwritingCanonicalPermissions() throws Exception {
         requireDocker();
         try (HikariDataSource ds = TestDatabase.freshDatabase("mig_existing_permissions")) {
-            Flyway.configure()
-                    .dataSource(ds)
-                    .locations(MigrationRunner.MIGRATION_LOCATION)
+            MigrationRunner.configureFlyway(ds, MigrationRunner.BASELINE_VERSION)
                     .target("20260528020000")
-                    .placeholderReplacement(false)
                     .load()
                     .migrate();
 
@@ -502,11 +535,8 @@ class MigrationRunnerIT {
                 String version = migration.version();
                 if (version.compareTo("20261020130000") < 0 && version.compareTo(before) > 0) before = version;
             }
-            Flyway.configure()
-                    .dataSource(ds)
-                    .locations(MigrationRunner.MIGRATION_LOCATION)
+            MigrationRunner.configureFlyway(ds, MigrationRunner.BASELINE_VERSION)
                     .target(before)
-                    .placeholderReplacement(false)
                     .load()
                     .migrate();
 
@@ -558,11 +588,8 @@ class MigrationRunnerIT {
     void soundboardMigrationPreservesPreexistingPermissionAssignments() throws Exception {
         requireDocker();
         try (HikariDataSource ds = TestDatabase.freshDatabase("mig_existing_soundboard_permission")) {
-            Flyway.configure()
-                    .dataSource(ds)
-                    .locations(MigrationRunner.MIGRATION_LOCATION)
+            MigrationRunner.configureFlyway(ds, MigrationRunner.BASELINE_VERSION)
                     .target("20260721090000")
-                    .placeholderReplacement(false)
                     .load()
                     .migrate();
 
@@ -716,11 +743,8 @@ class MigrationRunnerIT {
         try (HikariDataSource ds = TestDatabase.freshDatabase("mig_schema_ahead")) {
             // A hotel migrated by an earlier build, restored from a dump taken without the
             // Flyway history: every object up to the habbicon catalog exists, nothing records it.
-            Flyway.configure()
-                    .dataSource(ds)
-                    .locations(MigrationRunner.MIGRATION_LOCATION)
+            MigrationRunner.configureFlyway(ds, MigrationRunner.BASELINE_VERSION)
                     .target("20260916180000")
-                    .placeholderReplacement(false)
                     .load()
                     .migrate();
             try (Connection c = ds.getConnection();
@@ -946,8 +970,10 @@ class MigrationRunnerIT {
     /** Counts the packaged SQL and Java migrations from the source tree. */
     private static long packagedMigrationCount() throws Exception {
         long count = 0;
-        for (Path directory :
-                List.of(Path.of("src/main/resources/db/migration"), Path.of("src/main/java/db/migration"))) {
+        for (Path directory : List.of(
+                Path.of("src/main/resources/db/migration"),
+                Path.of("src/main/java/db/migration"),
+                Path.of("src/main/resources", MigrationRunner.ORIGINAL_HOTELVIEW_PATH))) {
             try (var files = Files.list(directory)) {
                 count += files.filter(p -> p.getFileName().toString().matches("V\\d{14}__\\w+\\.(sql|java)"))
                         .count();

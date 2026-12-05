@@ -402,7 +402,11 @@ final class SchemaEvidence {
     }
 
     private static String readResource(String script) {
-        try (InputStream in = SchemaEvidence.class.getClassLoader().getResourceAsStream(RESOURCE_PREFIX + script)) {
+        // The two Hotel View variants have identical DDL. Use the original for schema evidence.
+        String resourcePath = MigrationRunner.HOTELVIEW_SCRIPT.equals(script)
+                ? MigrationRunner.ORIGINAL_HOTELVIEW_PATH + "/" + script
+                : RESOURCE_PREFIX + script;
+        try (InputStream in = SchemaEvidence.class.getClassLoader().getResourceAsStream(resourcePath)) {
             if (in == null) return "";
             return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {

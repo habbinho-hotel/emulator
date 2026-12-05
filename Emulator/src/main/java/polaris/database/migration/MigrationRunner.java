@@ -15,6 +15,7 @@ import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.MigrationInfo;
 import org.flywaydb.core.api.MigrationInfoService;
 import org.flywaydb.core.api.MigrationVersion;
+import org.flywaydb.core.api.configuration.FluentConfiguration;
 import org.flywaydb.core.api.output.MigrateResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,6 +49,11 @@ public final class MigrationRunner {
     public static final String MIGRATION_LOCATION = "classpath:db/migration";
     /** Existing installs record this version so the clean-install database is never imported over hotel data. */
     public static final String BASELINE_VERSION = "20260518000000";
+
+    static final String HOTELVIEW_SCRIPT = "V20260723120000__hotelview_landing_and_privacy.sql";
+    static final String ORIGINAL_HOTELVIEW_PATH = "db/hotelview-migration/original";
+    private static final String HABBINHO_HOTELVIEW_PATH = "db/hotelview-migration/habbinho-bdb10e932";
+    private static final int HABBINHO_HOTELVIEW_CHECKSUM = 1985529656;
 
     private static final String KEY_ON_STARTUP = "db.migrate.on_startup";
 
@@ -564,9 +570,13 @@ public final class MigrationRunner {
 
     /** The production configuration with the version adoption records as its baseline. */
     static Flyway flyway(DataSource dataSource, String baselineVersion) {
+        return configureFlyway(dataSource, baselineVersion).load();
+    }
+
+    static FluentConfiguration configureFlyway(DataSource dataSource, String baselineVersion) {
         return Flyway.configure()
                 .dataSource(dataSource)
-                .locations(MIGRATION_LOCATION)
+                .locations(MIGRATION_LOCATION, "classpath:" + hotelviewMigrationPath(dataSource))
                 .baselineOnMigrate(false)
                 .baselineVersion(baselineVersion)
                 .baselineDescription("Existing Arcturus/Polaris installation")
@@ -580,8 +590,30 @@ public final class MigrationRunner {
                 // Real warnings (data truncation, ignored rows) are still reported.
                 .initSql("SET SESSION sql_notes = 0")
                 // Reference data contains literal ${...} client template strings.
-                .placeholderReplacement(false)
-                .load();
+                .placeholderReplacement(false);
+    }
+
+    private static String hotelviewMigrationPath(DataSource dataSource) {
+        // bdb10e932 changed the bonus seed in a released migration. Resolve the exact
+        // script that an existing hotel applied, without repairing its Flyway history.
+        try (Connection connection = dataSource.getConnection()) {
+            if (SchemaPreflight.tableExists(connection, "flyway_schema_history")) {
+                try (PreparedStatement statement = connection.prepareStatement("""
+                                SELECT 1 FROM flyway_schema_history
+                                WHERE version = '20260723120000' AND script = ?
+                                  AND checksum = ? AND success = 1
+                                """)) {
+                    statement.setString(1, HOTELVIEW_SCRIPT);
+                    statement.setInt(2, HABBINHO_HOTELVIEW_CHECKSUM);
+                    try (ResultSet history = statement.executeQuery()) {
+                        if (history.next()) return HABBINHO_HOTELVIEW_PATH;
+                    }
+                }
+            }
+            return ORIGINAL_HOTELVIEW_PATH;
+        } catch (SQLException e) {
+            throw new MigrationException("Could not resolve the packaged Hotel View migration", e);
+        }
     }
 
     private static HikariDataSource rawMigrationDataSource(HikariDataSource runtime) {

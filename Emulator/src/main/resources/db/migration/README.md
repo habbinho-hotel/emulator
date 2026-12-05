@@ -41,6 +41,19 @@ chain over a hotel. Pick the case:
 Each command runs against the same raw datasource as a normal startup. Add
 `--migrations-only` to exit after the migration step.
 
+### Hotel View migration issued with two checksums
+
+Habbinho commit `bdb10e932` changed the bonus seed in `V20260723120000`. The two
+issued scripts are kept byte-for-byte under `db/hotelview-migration`. The
+Polaris migration runner selects the fork variant only when a successful
+history row matches it. Fresh installs and the earlier Habbinho release use
+the original. The separate `V20261205081400` updates the untouched 120-credit
+seed to 100 and preserves operator-edited copy.
+
+Use the Polaris JAR's migration commands so Flyway resolves the appropriate
+script for the database. A database that already applied either published
+checksum can upgrade with its history intact.
+
 ## Automatic pre-migration backup
 
 Before Flyway changes a recognized existing or managed hotel with pending
