@@ -6,7 +6,7 @@
 
     <groupId>com.eu.habbo</groupId>
     <artifactId>Polaris</artifactId>
-    <version>4.2.133</version>
+    <version>4.2.134</version>
     <name>Polaris</name>
     <licenses>
         <license>
@@ -18,7 +18,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.build.outputTimestamp>2026-11-13T16:15:21Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-11-22T10:39:24Z</project.build.outputTimestamp>
         <maven.compiler.release>25</maven.compiler.release>
         <maven.build.java.version>[25,27)</maven.build.java.version>
         <jacoco.minimum.instruction.coveredratio>0.35</jacoco.minimum.instruction.coveredratio>
@@ -32,7 +32,7 @@
         <caffeine.version>3.3.1</caffeine.version>
         <resilience4j.version>2.4.0</resilience4j.version>
         <hibernate-validator.version>9.1.6.Final</hibernate-validator.version>
-        <commons-lang3.version>3.21.0</commons-lang3.version>
+        <commons-lang3.version>3.22.0</commons-lang3.version>
         <commons-math3.version>3.6.1</commons-math3.version>
         <fastutil.version>8.5.19</fastutil.version>
         <jsoup.version>1.24.1</jsoup.version>
