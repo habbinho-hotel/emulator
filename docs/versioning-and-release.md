@@ -8,7 +8,7 @@ compatible.
 
 ## Release gate
 
-Tag a commit with green CI. A `vX.Y.Z` tag matching the version in
+Tag a commit with green CI, including a green `verify` run. A `vX.Y.Z` tag matching the version in
 `Emulator/pom.xml` runs `verify` and publishes the runnable JAR, SHA-256 checksum,
 SBOM and provenance attestations in a GitHub Release.
 
