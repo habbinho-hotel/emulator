@@ -6,7 +6,7 @@
 
     <groupId>com.eu.habbo</groupId>
     <artifactId>Polaris</artifactId>
-    <version>4.2.137</version>
+    <version>4.2.139</version>
     <name>Polaris</name>
     <licenses>
         <license>
@@ -18,7 +18,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.build.outputTimestamp>2026-11-24T16:25:20Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-11-30T05:50:37Z</project.build.outputTimestamp>
         <maven.compiler.release>25</maven.compiler.release>
         <maven.build.java.version>[25,27)</maven.build.java.version>
         <jacoco.minimum.instruction.coveredratio>0.35</jacoco.minimum.instruction.coveredratio>
@@ -210,6 +210,11 @@
                                         <Implementation-Title>${project.name}</Implementation-Title>
                                         <Implementation-Version>${project.version}</Implementation-Version>
                                         <Java-Version>${maven.compiler.release}</Java-Version>
+                                        <!-- Libraries such as hibernate-accessor (Hibernate Validator 9.2+) ship their Java 24+
+                                             classes under META-INF/versions; without this flag the merged jar only offers their base
+                                             classes, which need a backport library that is not on the class path, and RCON fails
+                                             with NoClassDefFoundError: io/smallrye/classfile/ClassFileElement. -->
+                                        <Multi-Release>true</Multi-Release>
                                     </manifestEntries>
                                 </transformer>
                             </transformers>
