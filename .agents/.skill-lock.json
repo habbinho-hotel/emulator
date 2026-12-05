@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "skills": {
+    "legacy-migration-planner": {
+      "name": "legacy-migration-planner",
+      "source": "local",
+      "contentHash": "e73e55256768767436943c8948da0d6a0667282c7195a47119841b5e76263d02",
+      "installedAt": "2026-12-05T20:31:40.787Z",
+      "updatedAt": "2026-12-05T20:31:40.787Z",
+      "agents": [
+        "opencode"
+      ],
+      "method": "copy",
+      "global": false
+    }
+  }
+}
