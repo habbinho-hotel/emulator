@@ -4,8 +4,9 @@ Polaris is a fork of [Arcturus Community](https://git.krews.org/morningstar/Arct
 
 This repository contains **Polaris**, the Java game server for Habbinho. For
 the complete hotel, start with [hotel-stack](https://github.com/habbinho-hotel/hotel-stack).
-The Octane browser client and game assets live in [habbinho-client](https://github.com/habbinho-hotel/habbinho-client)
-and [hotel-gamedata](https://github.com/habbinho-hotel/hotel-gamedata).
+The Octane browser client lives in [client](https://github.com/habbinho-hotel/client).
+The hotel stack mounts the game data, including images and group badge parts,
+from a separate [gamedata](https://github.com/habbinho-hotel/gamedata) directory.
 
 See the [documentation index](docs/README.md) for configuration, contribution,
 and integration guides.
