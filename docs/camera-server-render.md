@@ -126,6 +126,12 @@ from the library's `palettes`, matched by `paletteSourceName`.
 
 ## Group badges
 
+Get the standard PNGs from [gamedata](https://github.com/habbinho-hotel/gamedata/tree/main/c_images/groupbadge/badgeparts).
+The Docker stack mounts them at `/var/www/gamedata/c_images/groupbadge/badgeparts/`.
+For a standalone installation, serve the same directory that Polaris loads through
+`imager.location.badgeparts`. Set the client's `badge.asset.grouparts.url` to the
+public URL template ending in `badgepart_%part%.png`. Custom parts go in the same directory.
+
 The client builds group badges itself from the badge parts. When the client has a
 `group.badge.url` with `%imagerdata%` in it, the scene names the badge by that URL, and the server
 fetches it like any other external image. Without one, the scene names it
