@@ -1,0 +1,41 @@
+name: polaris-dev
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: habbo
+      MARIADB_USER: polaris
+      MARIADB_PASSWORD: polaris-dev
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  emulator:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOTEL_DB_HOST: db
+      HOTEL_DB_PASSWORD: polaris-dev
+    ports:
+      - "127.0.0.1:2096:2096"
+    volumes:
+      - polaris-data:/data
+      - type: bind
+        source: ${GAMEDATA_DIR:-../gamedata}
+        target: /var/www/gamedata
+        read_only: true
+        bind:
+          create_host_path: false
+    stop_grace_period: 45s
+
+volumes:
+  db-data:
+  polaris-data:

@@ -24,6 +24,26 @@ and integration guides.
   `Emulator/` folder ships the Maven wrapper (`mvnw` / `mvnw.cmd`)
 - **Database:** MariaDB (CI runs the migrations against 10.11, 11.4 and 12.3)
 
+## Local development with Vite
+
+Install Make and Docker with Compose. Keep the `gamedata` checkout next to
+this repository, or set `GAMEDATA_DIR` to the absolute path of your local pack.
+Run these commands from the emulator repository root:
+
+```sh
+make up    # Build Polaris from this checkout and start it with MariaDB
+make logs  # Follow the emulator logs
+make down  # Stop the containers and keep both data volumes
+make test  # Run Maven tests on the host with JDK 25 or 26
+```
+
+Run `make up` again after changing Java code. Run the client separately with
+[Octane's Vite workflow](https://github.com/habbinho-hotel/client#desenvolvimento)
+and point `AUTH_PROXY_TARGET` to `http://127.0.0.1:2096` and `PUBLIC_WS_URL` to
+`ws://localhost:2096/ws`. Keep `PUBLIC_URL` and `PUBLIC_API_URL` at
+`http://localhost:5173`. If the client already has generated local configuration,
+update `socket.url` in `Octane/public/configuration/config/server.jsonc`.
+
 ## Quick start
 
 ### 1. Database
